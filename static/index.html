@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Ledger — Job Application Tracker</title>
+    <meta name="description" content="Track your job applications in one place. Backed by a single Excel file.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Lock Banner -->
+        <div id="lock-banner" class="hidden">
+            <span>⚠️ applications.xlsx appears to be open in another program. Close it to avoid conflicts.</span>
+            <button id="dismiss-banner">&times;</button>
+        </div>
+
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>📋 Application Ledger</h1>
+                    <p class="subtitle">Your job applications, tracked in real time</p>
+                </div>
+                <div class="header-actions">
+                    <a href="/download-excel" class="btn btn-secondary btn-sm" download title="Download current Excel file">
+                        📥 Download Excel
+                    </a>
+                </div>
+            </div>
+            <div id="stats-container" class="stats-grid">
+                <!-- Stats injected here -->
+            </div>
+        </header>
+
+        <main>
+            <!-- Add Entry Form -->
+            <section class="card form-section">
+                <h2>➕ Add New Application</h2>
+                <form id="add-form">
+                    <div class="form-row">
+                        <div class="form-group autocomplete-wrapper">
+                            <label for="company">Company *</label>
+                            <input type="text" id="company" name="company" required autocomplete="off" placeholder="e.g. Google">
+                            <div id="company-suggestions" class="suggestions-dropdown hidden"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <input type="text" id="role" name="role" autocomplete="off" placeholder="e.g. Software Engineer">
+                            <div id="role-chips" class="chips-container hidden"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="applied_date">Applied Date</label>
+                            <input type="date" id="applied_date" name="applied_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="Applied" selected>Applied</option>
+                                <option value="Under Review">Under Review</option>
+                                <option value="Interview / Next Stage">Interview / Next Stage</option>
+                                <option value="Accepted">Accepted</option>
+                                <option value="Rejected">Rejected</option>
+                                <option value="Withdrawn">Withdrawn</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group notes-group">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" name="notes" rows="1" placeholder="Interview details, assessment notes..."></textarea>
+                        </div>
+                        <div class="form-group submit-group">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon-text">＋</span> Add Entry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Data Table -->
+            <section class="card table-section">
+                <div class="table-responsive">
+                    <table id="entries-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div id="edit-modal" class="modal hidden">
+            <div class="modal-content card">
+                <h2>✏️ Edit Application</h2>
+                <form id="edit-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group">
+                        <label for="edit-company">Company *</label>
+                        <input type="text" id="edit-company" name="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-role">Role</label>
+                        <input type="text" id="edit-role" name="role">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-applied_date">Applied Date</label>
+                        <input type="date" id="edit-applied_date" name="applied_date">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-status">Status</label>
+                        <select id="edit-status" name="status">
+                            <option value="Applied">Applied</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Interview / Next Stage">Interview / Next Stage</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Withdrawn">Withdrawn</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-notes">Notes</label>
+                        <textarea id="edit-notes" name="notes" rows="3"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-edit" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="toast-container"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
